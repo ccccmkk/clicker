@@ -4,7 +4,7 @@ export type Upgrade = {
   description: string
   baseCost: number
   baseCps: number
-  icon: string
+  icon: number
 }
 
 export type ClickUpgrade = {
@@ -13,28 +13,28 @@ export type ClickUpgrade = {
   description: string
   baseCost: number
   baseClickPower: number
-  icon: string
+  icon: number
 }
 
 // 자동 생산 건물 - 은행 첫 구매까지 약 2시간 / 신전까지 ~3.5시간
 export const UPGRADES: Upgrade[] = [
-  { id: 'cursor',  name: '커서',   description: '자동 클릭',         baseCost: 50,         baseCps: 0.1,   icon: '👆' },
-  { id: 'grandma', name: '할머니', description: '손수 굽는 쿠키',     baseCost: 600,        baseCps: 1.5,   icon: '👵' },
-  { id: 'farm',    name: '농장',   description: '쿠키 밀 재배',       baseCost: 8000,       baseCps: 12,    icon: '🌾' },
-  { id: 'mine',    name: '광산',   description: '쿠키 광석 채굴',     baseCost: 120000,     baseCps: 80,    icon: '⛏️' },
-  { id: 'factory', name: '공장',   description: '대량 자동 생산',     baseCost: 2000000,    baseCps: 500,   icon: '🏭' },
-  { id: 'bank',    name: '은행',   description: '쿠키 이자 수익',     baseCost: 40000000,   baseCps: 3500,  icon: '🏦' },
-  { id: 'temple',  name: '신전',   description: '신의 쿠키 축복',     baseCost: 800000000,  baseCps: 25000, icon: '🛕' },
+  { id: 'cursor',  name: '커서',   description: '자동 클릭',         baseCost: 50,         baseCps: 0.1,   icon: 0 },
+  { id: 'grandma', name: '할머니', description: '손수 굽는 쿠키',     baseCost: 600,        baseCps: 1.5,   icon: 1 },
+  { id: 'farm',    name: '농장',   description: '쿠키 밀 재배',       baseCost: 8000,       baseCps: 12,    icon: 2 },
+  { id: 'mine',    name: '광산',   description: '쿠키 광석 채굴',     baseCost: 120000,     baseCps: 80,    icon: 3 },
+  { id: 'factory', name: '공장',   description: '대량 자동 생산',     baseCost: 2000000,    baseCps: 500,   icon: 4 },
+  { id: 'bank',    name: '은행',   description: '쿠키 이자 수익',     baseCost: 40000000,   baseCps: 3500,  icon: 5 },
+  { id: 'temple',  name: '신전',   description: '신의 쿠키 축복',     baseCost: 800000000,  baseCps: 25000, icon: 6 },
 ]
 
 // 클릭 강화 업그레이드 - 클릭은 보조 수단, 자동 대비 1/10 수준 유지
 export const CLICK_UPGRADES: ClickUpgrade[] = [
-  { id: 'click1', name: '손가락 단련',   description: '클릭 파워 +1',      baseCost: 500,        baseClickPower: 1,    icon: '✊' },
-  { id: 'click2', name: '철권',          description: '클릭 파워 +4',      baseCost: 15000,      baseClickPower: 4,    icon: '🤜' },
-  { id: 'click3', name: '황금 손가락',   description: '클릭 파워 +15',     baseCost: 300000,     baseClickPower: 15,   icon: '👑' },
-  { id: 'click4', name: '클릭 폭탄',     description: '클릭 파워 +60',     baseCost: 6000000,    baseClickPower: 60,   icon: '💥' },
-  { id: 'click5', name: '신의 손길',     description: '클릭 파워 +300',    baseCost: 120000000,  baseClickPower: 300,  icon: '⚡' },
-  { id: 'click6', name: '빅뱅 클릭',     description: '클릭 파워 +2000',   baseCost: 3000000000, baseClickPower: 2000, icon: '🌌' },
+  { id: 'click1', name: '손가락 단련',   description: '클릭 파워 +1',      baseCost: 500,        baseClickPower: 1,    icon: 0 },
+  { id: 'click2', name: '철권',          description: '클릭 파워 +4',      baseCost: 15000,      baseClickPower: 4,    icon: 1 },
+  { id: 'click3', name: '황금 손가락',   description: '클릭 파워 +15',     baseCost: 300000,     baseClickPower: 15,   icon: 2 },
+  { id: 'click4', name: '클릭 폭탄',     description: '클릭 파워 +60',     baseCost: 6000000,    baseClickPower: 60,   icon: 3 },
+  { id: 'click5', name: '신의 손길',     description: '클릭 파워 +300',    baseCost: 120000000,  baseClickPower: 300,  icon: 4 },
+  { id: 'click6', name: '빅뱅 클릭',     description: '클릭 파워 +2000',   baseCost: 3000000000, baseClickPower: 2000, icon: 5 },
 ]
 
 export function getCost(upgrade: Upgrade | ClickUpgrade, owned: number): number {
@@ -50,141 +50,38 @@ export function getClickPower(clickUpgrades: Record<string, number>): number {
 }
 
 export function formatNumber(n: number): string {
-  if (n >= 1e12) return (n / 1e12).toFixed(2) + ' 조'
-  if (n >= 1e8)  return (n / 1e8).toFixed(2) + ' 억'
-  if (n >= 1e4)  return (n / 1e4).toFixed(2) + ' 만'
+  if (n >= 1e20) return (n / 1e20).toFixed(2) + '해'
+  if (n >= 1e16) return (n / 1e16).toFixed(2) + '경'
+  if (n >= 1e12) return (n / 1e12).toFixed(2) + '조'
+  if (n >= 1e8)  return (n / 1e8).toFixed(2) + '억'
+  if (n >= 1e4)  return (n / 1e4).toFixed(2) + '만'
   return Math.floor(n).toLocaleString()
 }
 
-export type CookieSkin = {
-  id: string
-  name: string
-  emoji: string
-  grad: string
-  unlockAt: number
-}
+export const THINGS = ['c1','c2','c3','c4','c5','c6','candle','coffee','books','teddy','bread','croissant','cupcake','baguette','slice','sun','wheat','butterfly','sunflower','cloud','gear','smoke','bolt','crane','crate','stars','crescent','saturn','ufo','spark','shieldk','lock','thief'] as const
 
-export type DecoItem = { emoji: string; x: number; y: number; size: number; opacity: number; rotate?: number }
-
-export type BgTheme = {
-  id: string
-  name: string
-  sceneEmoji: string
-  desc: string
-  bgGradient: string   // inline CSS gradient for the cookie area background
-  deco: DecoItem[]     // decorative elements scattered in cookie area
-  theme: {
-    bg: string
-    panel: string
-    border: string
-    text: string
-    subtext: string
-    btn: string
-    btnHover: string
-  }
-  unlockAt: number
-}
+// [그림 이름, 가로 -1~1, 세로 -1~1, 깊이, 크기]
+export type Deco = [string, number, number, number, number]
+export type CookieSkin = { id: string; name: string; icon: number; crumbs: string[]; unlockAt: number }
+export type BgTheme = { id: string; name: string; icon: string; desc: string; sky: string; ground: string; deco: Deco[]; unlockAt: number }
 
 export const COOKIE_SKINS: CookieSkin[] = [
-  { id: 'cookie',  name: '쿠키',      emoji: '🍪', grad: 'from-amber-400 to-amber-700',    unlockAt: 0 },
-  { id: 'donut',   name: '도넛',      emoji: '🍩', grad: 'from-pink-400 to-rose-600',      unlockAt: 10000 },
-  { id: 'moon',    name: '달빛 쿠키', emoji: '🌕', grad: 'from-indigo-400 to-violet-700',  unlockAt: 500000 },
-  { id: 'cake',    name: '케이크',    emoji: '🎂', grad: 'from-green-400 to-emerald-700',  unlockAt: 8000000 },
-  { id: 'earth',   name: '지구 쿠키', emoji: '🌍', grad: 'from-cyan-400 to-blue-700',      unlockAt: 100000000 },
-  { id: 'gem',     name: '보석 쿠키', emoji: '💎', grad: 'from-violet-400 to-fuchsia-700', unlockAt: 1000000000 },
+  { id: 'cookie', name: '쿠키', icon: 0, crumbs: ['#e4a044', '#b86c30', '#5c2828', '#fccc6c'], unlockAt: 0 },
+  { id: 'donut', name: '도넛', icon: 1, crumbs: ['#f880a8', '#ffb8c4', '#e4a044', '#40a8f0'], unlockAt: 10000 },
+  { id: 'moon', name: '달빛 쿠키', icon: 2, crumbs: ['#f0d098', '#fff0c8', '#d09c70'], unlockAt: 500000 },
+  { id: 'cake', name: '케이크', icon: 3, crumbs: ['#f880a8', '#fff0c8', '#ec4c4c'], unlockAt: 8000000 },
+  { id: 'earth', name: '지구 쿠키', icon: 4, crumbs: ['#40a8f0', '#62c848', '#f8f8ff'], unlockAt: 100000000 },
+  { id: 'gem', name: '보석 쿠키', icon: 5, crumbs: ['#c890f8', '#9458d8', '#f4d0ff'], unlockAt: 1000000000 },
 ]
-
 export const BG_THEMES: BgTheme[] = [
-  {
-    id: 'home', name: '아늑한 집', sceneEmoji: '🏠', desc: '따뜻한 집에서 쿠키를 구워요',
-    bgGradient: 'linear-gradient(180deg, #1a0800 0%, #3b1500 40%, #5c2d0a 70%, #3b1500 100%)',
-    deco: [
-      { emoji: '🕯️', x: 8,  y: 20, size: 1.8, opacity: 0.6 },
-      { emoji: '🕯️', x: 88, y: 25, size: 1.5, opacity: 0.5 },
-      { emoji: '☕', x: 12, y: 72, size: 1.6, opacity: 0.5 },
-      { emoji: '📚', x: 82, y: 68, size: 1.5, opacity: 0.4 },
-      { emoji: '🪑', x: 5,  y: 55, size: 2.0, opacity: 0.3 },
-      { emoji: '🧸', x: 85, y: 55, size: 1.6, opacity: 0.35 },
-      { emoji: '🖼️', x: 50, y: 10, size: 2.0, opacity: 0.25 },
-    ],
-    theme: { bg: 'bg-amber-950', panel: 'bg-amber-900/80', border: 'border-amber-800', text: 'text-amber-200', subtext: 'text-amber-500', btn: 'bg-amber-800 border-amber-600', btnHover: 'active:bg-amber-700' },
-    unlockAt: 0,
-  },
-  {
-    id: 'bakery', name: '동네 빵집', sceneEmoji: '🥐', desc: '따끈한 빵 냄새가 솔솔~',
-    bgGradient: 'linear-gradient(180deg, #3d1a00 0%, #7a3300 30%, #b85c1a 60%, #7a3300 100%)',
-    deco: [
-      { emoji: '🍞', x: 7,  y: 18, size: 2.2, opacity: 0.55 },
-      { emoji: '🥐', x: 85, y: 15, size: 2.0, opacity: 0.55 },
-      { emoji: '🧁', x: 10, y: 65, size: 2.0, opacity: 0.5 },
-      { emoji: '🥖', x: 82, y: 62, size: 2.2, opacity: 0.5 },
-      { emoji: '🎂', x: 50, y: 8,  size: 1.8, opacity: 0.3 },
-      { emoji: '🍰', x: 20, y: 40, size: 1.5, opacity: 0.3 },
-      { emoji: '💨', x: 60, y: 30, size: 1.4, opacity: 0.25 },
-      { emoji: '🔥', x: 75, y: 40, size: 1.4, opacity: 0.35 },
-    ],
-    theme: { bg: 'bg-orange-950', panel: 'bg-orange-900/80', border: 'border-orange-800', text: 'text-orange-200', subtext: 'text-orange-400', btn: 'bg-orange-900 border-orange-700', btnHover: 'active:bg-orange-800' },
-    unlockAt: 30000,
-  },
-  {
-    id: 'field', name: '쿠키 밀밭', sceneEmoji: '🌾', desc: '광활한 밀밭에서 재료 직송',
-    bgGradient: 'linear-gradient(180deg, #0a1628 0%, #1a4a8a 25%, #4a90d9 45%, #7ab648 65%, #c8a820 85%, #8b6914 100%)',
-    deco: [
-      { emoji: '☀️', x: 80, y: 8,  size: 2.5, opacity: 0.7 },
-      { emoji: '🌾', x: 5,  y: 70, size: 2.2, opacity: 0.6 },
-      { emoji: '🌾', x: 15, y: 75, size: 2.0, opacity: 0.55 },
-      { emoji: '🌾', x: 78, y: 72, size: 2.2, opacity: 0.6 },
-      { emoji: '🌾', x: 88, y: 68, size: 1.8, opacity: 0.5 },
-      { emoji: '🦋', x: 25, y: 30, size: 1.4, opacity: 0.45 },
-      { emoji: '🌻', x: 70, y: 60, size: 1.8, opacity: 0.4 },
-      { emoji: '☁️', x: 15, y: 15, size: 2.0, opacity: 0.35 },
-      { emoji: '☁️', x: 55, y: 18, size: 1.6, opacity: 0.3 },
-    ],
-    theme: { bg: 'bg-green-950', panel: 'bg-green-900/80', border: 'border-green-800', text: 'text-green-200', subtext: 'text-green-400', btn: 'bg-green-900 border-green-700', btnHover: 'active:bg-green-800' },
-    unlockAt: 1000000,
-  },
-  {
-    id: 'factory', name: '쿠키 공장', sceneEmoji: '🏭', desc: '자동화 공장에서 무한 생산',
-    bgGradient: 'linear-gradient(180deg, #050508 0%, #0d0d1a 30%, #141428 60%, #1a1a0a 100%)',
-    deco: [
-      { emoji: '⚙️', x: 8,  y: 15, size: 2.5, opacity: 0.45, rotate: 30 },
-      { emoji: '⚙️', x: 82, y: 20, size: 2.0, opacity: 0.4, rotate: -20 },
-      { emoji: '⚙️', x: 5,  y: 60, size: 1.8, opacity: 0.35, rotate: 10 },
-      { emoji: '💨', x: 20, y: 10, size: 1.6, opacity: 0.4 },
-      { emoji: '💨', x: 35, y: 8,  size: 1.4, opacity: 0.35 },
-      { emoji: '💨', x: 60, y: 12, size: 1.6, opacity: 0.4 },
-      { emoji: '🔩', x: 85, y: 65, size: 1.5, opacity: 0.4 },
-      { emoji: '🏗️', x: 75, y: 55, size: 2.0, opacity: 0.3 },
-      { emoji: '📦', x: 10, y: 70, size: 1.8, opacity: 0.35 },
-    ],
-    theme: { bg: 'bg-slate-950', panel: 'bg-slate-900/80', border: 'border-slate-700', text: 'text-slate-200', subtext: 'text-slate-400', btn: 'bg-slate-800 border-slate-600', btnHover: 'active:bg-slate-700' },
-    unlockAt: 30000000,
-  },
-  {
-    id: 'space', name: '우주 빵집', sceneEmoji: '🌌', desc: '은하계를 가득 채운 쿠키',
-    bgGradient: 'linear-gradient(180deg, #000005 0%, #03001a 30%, #080030 60%, #0d0040 100%)',
-    deco: [
-      { emoji: '⭐', x: 10, y: 8,  size: 1.0, opacity: 0.7 },
-      { emoji: '✨', x: 30, y: 5,  size: 0.9, opacity: 0.6 },
-      { emoji: '⭐', x: 55, y: 10, size: 1.0, opacity: 0.65 },
-      { emoji: '✨', x: 75, y: 6,  size: 0.9, opacity: 0.7 },
-      { emoji: '⭐', x: 90, y: 15, size: 1.0, opacity: 0.6 },
-      { emoji: '🌙', x: 85, y: 10, size: 2.2, opacity: 0.7 },
-      { emoji: '🪐', x: 8,  y: 25, size: 2.0, opacity: 0.55 },
-      { emoji: '🌟', x: 20, y: 55, size: 1.4, opacity: 0.45 },
-      { emoji: '💫', x: 78, y: 60, size: 1.4, opacity: 0.5 },
-      { emoji: '🛸', x: 60, y: 20, size: 1.6, opacity: 0.4 },
-    ],
-    theme: { bg: 'bg-indigo-950', panel: 'bg-indigo-900/80', border: 'border-indigo-800', text: 'text-indigo-200', subtext: 'text-indigo-400', btn: 'bg-indigo-900 border-indigo-700', btnHover: 'active:bg-indigo-800' },
-    unlockAt: 500000000,
-  },
+  { id: 'home', name: '아늑한 집', icon: 'candle', desc: '따뜻한 집에서 쿠키를 굽는다', sky: '#5a2438,#a84c3c 60%,#e88c4c', ground: '#7a3c28', unlockAt: 0,
+    deco: [['candle', -.82, .3, -2, .9], ['candle', .84, .42, -3, .9], ['books', .8, -.12, -2, 1], ['teddy', -.84, -.2, -1, 1.1], ['coffee', .62, .02, -4, .9], ['books', -.55, .5, -5, .9]] },
+  { id: 'bakery', name: '동네 빵집', icon: 'croissant', desc: '빵 냄새가 솔솔 난다', sky: '#a83c4c,#f08050 55%,#ffd080', ground: '#b86c30', unlockAt: 30000,
+    deco: [['bread', -.8, .42, -2, 1.1], ['croissant', .8, .5, -2, 1.1], ['cupcake', -.86, -.1, -1, 1], ['baguette', .86, .02, -2, 1.2], ['slice', -.5, .1, -5, 1], ['croissant', .45, .6, -6, 1], ['cupcake', .55, -.05, -5, .9]] },
+  { id: 'field', name: '쿠키 밀밭', icon: 'wheat', desc: '넓은 밀밭에서 재료 직송', sky: '#2c7cd8,#70c0f8 55%,#d8f4ff', ground: '#4c9c3c', unlockAt: 1000000,
+    deco: [['sun', .78, .62, -4, 1.7], ['cloud', -.7, .6, -5, 1.6], ['cloud', .2, .72, -7, 1.4], ['wheat', -.88, -.3, -1, 1.3], ['wheat', .9, -.25, -1, 1.3], ['wheat', -.62, -.2, -3, 1.2], ['sunflower', .66, -.12, -3, 1.2], ['butterfly', -.5, .2, -1, .7]] },
+  { id: 'factory', name: '쿠키 공장', icon: 'gear', desc: '자동화 공장에서 무한 생산', sky: '#181c40,#3c4c88 60%,#8898c8', ground: '#48507c', unlockAt: 30000000,
+    deco: [['gear', -.8, .45, -2, 1.6], ['gear', .82, .2, -2, 1.3], ['gear', -.58, .02, -4, 1.1], ['smoke', .5, .65, -5, 1.4], ['smoke', -.3, .7, -6, 1.3], ['crane', .84, .6, -4, 1.5], ['crate', -.86, -.2, -1, 1.1], ['bolt', .64, -.1, -3, .8]] },
+  { id: 'space', name: '우주 빵집', icon: 'saturn', desc: '은하를 가득 채운 쿠키', sky: '#0a0628,#2c1868 55%,#7c3cb0', ground: '#3c2878', unlockAt: 500000000,
+    deco: [['crescent', .8, .55, -3, 1.4], ['saturn', -.78, .4, -3, 1.8], ['ufo', .6, .05, -2, 1.1], ['stars', -.4, .68, -6, .8], ['spark', .3, .7, -5, .8], ['spark', -.85, -.05, -4, .7], ['stars', .9, -.1, -5, .7], ['spark', -.5, .12, -6, .6]] },
 ]
-
-// 하위 호환용 (ClickerGame에서 theme 접근)
-export type Skin = BgTheme & { emoji: string; cookieGrad: string }
-export const SKINS: Skin[] = BG_THEMES.map(b => ({
-  ...b,
-  emoji: COOKIE_SKINS[0].emoji,
-  cookieGrad: COOKIE_SKINS[0].grad,
-  theme: { ...b.theme, cookieGrad: COOKIE_SKINS[0].grad },
-}))
